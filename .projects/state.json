@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "providers": {
+    "auth0": {
+      "name": "Auth0"
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs"
+    },
+    "neon": {
+      "name": "Neon"
+    },
+    "openrouter": {
+      "name": "OpenRouter"
+    },
+    "schematic": {
+      "name": "Schematic"
+    },
+    "vercel": {
+      "name": "Vercel"
+    },
+    "workos": {
+      "name": "WorkOS"
+    }
+  },
+  "resources": {
+    "agent-passport": {
+      "name": "agent-passport",
+      "providerName": "Auth0",
+      "serviceId": "free"
+    },
+    "agent-passport-app": {
+      "name": "agent-passport-app",
+      "providerName": "Auth0",
+      "serviceId": "client"
+    },
+    "agent-passport-db": {
+      "name": "agent-passport-db",
+      "providerName": "Neon",
+      "serviceId": "free"
+    },
+    "agent-passport-hosting": {
+      "name": "agent-passport-hosting",
+      "providerName": "Vercel",
+      "serviceId": "hobby"
+    },
+    "agent-passport-llm": {
+      "name": "agent-passport-llm",
+      "providerName": "OpenRouter",
+      "serviceId": "free"
+    },
+    "agent-passport-llm-api": {
+      "name": "agent-passport-llm-api",
+      "providerName": "OpenRouter",
+      "serviceId": "api"
+    },
+    "agent-passport-postgres": {
+      "name": "agent-passport-postgres",
+      "providerName": "Neon",
+      "serviceId": "postgres"
+    },
+    "agent-passport-schematic": {
+      "name": "agent-passport-schematic",
+      "providerName": "Schematic",
+      "serviceId": "schematic-environment"
+    },
+    "agent-passport-schematic-plan": {
+      "name": "agent-passport-schematic-plan",
+      "providerName": "Schematic",
+      "serviceId": "schematic-free"
+    },
+    "agent-passport-voice": {
+      "name": "agent-passport-voice",
+      "providerName": "ElevenLabs",
+      "serviceId": "tts"
+    },
+    "agent-passport-web": {
+      "name": "agent-passport-web",
+      "providerName": "Vercel",
+      "serviceId": "project"
+    },
+    "agent-passport-workos": {
+      "name": "agent-passport-workos",
+      "providerName": "WorkOS",
+      "serviceId": "auth"
+    }
+  }
+}

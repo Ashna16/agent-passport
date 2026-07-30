@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "project": {
+    "initializedAt": "2026-07-30T20:43:33.073Z",
+    "merchantDisplayName": "Hackathon_Stripe",
+    "merchantId": "acct_1Tz0L41ZCaUUrXOk",
+    "projectId": "project_61V8Ol2IsTeOtRqtb16V8OIR0FSQuAqkEWtyo9AECUFk",
+    "projectName": "agent-passport"
+  },
+  "providers": {
+    "auth0": {
+      "accountRequestId": "facctrq_61V8OmM5wqSrQeqxS16V8OIR0FSQuAqkEWtyo9AECR0C",
+      "configuration": {
+        "locality": "us",
+        "naming_prefix": "agent-passport"
+      },
+      "linkedAt": "2026-07-30T20:44:59.967Z",
+      "providerId": "prvdr_61UVctyxfLOj4FpVw5Bmi",
+      "providerName": "Auth0",
+      "redirectUrl": null,
+      "requestedAt": "2026-07-30T20:44:59.967Z",
+      "status": "complete"
+    },
+    "elevenlabs": {
+      "accountRequestId": "facctrq_61V8OnrYZAz5dEqSL16V8OIR0FSQuAqkEWtyo9AECXKK",
+      "configuration": {},
+      "linkedAt": "2026-07-30T20:46:31.915Z",
+      "providerId": "prvdr_61UYtnmm5DvySq8Ol56tE",
+      "providerName": "ElevenLabs",
+      "redirectUrl": null,
+      "requestedAt": "2026-07-30T20:46:31.915Z",
+      "status": "complete"
+    },
+    "neon": {
+      "accountRequestId": "facctrq_61V8OoyUduGbFFXc416V8OIR0FSQuAqkEWtyo9AECJIW",
+      "configuration": {},
+      "linkedAt": "2026-07-30T20:47:58.075Z",
+      "providerId": "prvdr_61UH8uNXFdoJUJOtT54AC",
+      "providerName": "Neon",
+      "redirectUrl": null,
+      "requestedAt": "2026-07-30T20:47:37.543Z",
+      "status": "complete"
+    },
+    "openrouter": {
+      "accountRequestId": "facctrq_61V8Ooeo69QuzdRsV16V8OIR0FSQuAqkEWtyo9AECScq",
+      "configuration": {},
+      "linkedAt": "2026-07-30T20:47:17.481Z",
+      "providerId": "prvdr_61URImmFACEuDHEx651IO",
+      "providerName": "OpenRouter",
+      "redirectUrl": null,
+      "requestedAt": "2026-07-30T20:47:17.481Z",
+      "status": "complete"
+    },
+    "schematic": {
+      "accountRequestId": "facctrq_61V8PXUh2EYRH6Kvr16V8OIR0FSQuAqkEWtyo9AECPTM",
+      "configuration": {},
+      "linkedAt": "2026-07-30T21:33:40.362Z",
+      "providerId": "prvdr_61V2MN5n5dVBeEEIX5S8m",
+      "providerName": "Schematic",
+      "redirectUrl": null,
+      "requestedAt": "2026-07-30T21:33:40.362Z",
+      "status": "expired"
+    },
+    "vercel": {
+      "accountRequestId": "facctrq_61V8OoDv0mdWOoiF516V8OIR0FSQuAqkEWtyo9AECHI8",
+      "configuration": {},
+      "linkedAt": "2026-07-30T20:46:54.096Z",
+      "providerId": "prvdr_61ULUAr4zlQgZkvXY5LsG",
+      "providerName": "Vercel",
+      "redirectUrl": null,
+      "requestedAt": "2026-07-30T20:46:54.096Z",
+      "status": "complete"
+    },
+    "workos": {
+      "accountRequestId": "facctrq_61V8PXGytEcQ39VNI16V8OIR0FSQuAqkEWtyo9AECOF6",
+      "configuration": {},
+      "linkedAt": "2026-07-30T21:33:24.969Z",
+      "providerId": "prvdr_61UVpYy9KwOpOlUVw5WD2",
+      "providerName": "WorkOS",
+      "redirectUrl": null,
+      "requestedAt": "2026-07-30T21:33:24.969Z",
+      "status": "complete"
+    }
+  },
+  "resources": {
+    "agent-passport": {
+      "configuration": {},
+      "createdAt": "2026-07-30T20:45:25.673Z",
+      "lastRevealedAt": "2026-07-30T20:45:25.910Z",
+      "lastStatus": "complete",
+      "name": "agent-passport",
+      "providerId": "prvdr_61UVctyxfLOj4FpVw5Bmi",
+      "providerName": "Auth0",
+      "resourceId": "fres_61V8Ompp9WNjGWiI616V8OIR0FSQuAqkEWtyo9AECJhI",
+      "serviceId": "free"
+    },
+    "agent-passport-app": {
+      "configuration": {
+        "name": "agent-passport"
+      },
+      "createdAt": "2026-07-30T20:45:39.781Z",
+      "lastRevealedAt": "2026-07-30T20:45:40.041Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-app",
+      "providerId": "prvdr_61UVctyxfLOj4FpVw5Bmi",
+      "providerName": "Auth0",
+      "resourceId": "fres_61V8On2oGc6LRvQam16V8OIR0FSQuAqkEWtyo9AECH28",
+      "serviceId": "client"
+    },
+    "agent-passport-db": {
+      "configuration": {},
+      "createdAt": "2026-07-30T20:48:01.145Z",
+      "lastRevealedAt": "2026-07-30T20:48:01.648Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-db",
+      "providerId": "prvdr_61UH8uNXFdoJUJOtT54AC",
+      "providerName": "Neon",
+      "resourceId": "fres_61V8OpMdx51Db4yFU16V8OIR0FSQuAqkEWtyo9AECFR2",
+      "serviceId": "free"
+    },
+    "agent-passport-hosting": {
+      "configuration": {},
+      "createdAt": "2026-07-30T20:47:02.427Z",
+      "lastRevealedAt": "2026-07-30T20:47:02.800Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-hosting",
+      "providerId": "prvdr_61ULUAr4zlQgZkvXY5LsG",
+      "providerName": "Vercel",
+      "resourceId": "fres_61V8OoOFnKYqCmzzR16V8OIR0FSQuAqkEWtyo9AECIzg",
+      "serviceId": "hobby"
+    },
+    "agent-passport-llm": {
+      "configuration": {},
+      "createdAt": "2026-07-30T20:47:26.744Z",
+      "lastRevealedAt": "2026-07-30T20:47:27.176Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-llm",
+      "providerId": "prvdr_61URImmFACEuDHEx651IO",
+      "providerName": "OpenRouter",
+      "resourceId": "fres_61V8OomF8O3Do7I2m16V8OIR0FSQuAqkEWtyo9AECHgm",
+      "serviceId": "free"
+    },
+    "agent-passport-llm-api": {
+      "configuration": {},
+      "createdAt": "2026-07-30T20:47:32.509Z",
+      "lastRevealedAt": "2026-07-30T20:47:33.096Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-llm-api",
+      "providerId": "prvdr_61URImmFACEuDHEx651IO",
+      "providerName": "OpenRouter",
+      "resourceId": "fres_61V8OosiPplkaegwj16V8OIR0FSQuAqkEWtyo9AECS12",
+      "serviceId": "api"
+    },
+    "agent-passport-postgres": {
+      "configuration": {},
+      "createdAt": "2026-07-30T20:48:05.914Z",
+      "lastRevealedAt": "2026-07-30T20:48:06.561Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-postgres",
+      "providerId": "prvdr_61UH8uNXFdoJUJOtT54AC",
+      "providerName": "Neon",
+      "resourceId": "fres_61V8OpQl1Fw6fYRCV16V8OIR0FSQuAqkEWtyo9AECMmO",
+      "serviceId": "postgres"
+    },
+    "agent-passport-schematic": {
+      "configuration": {
+        "environment_type": "development",
+        "name": "agent-passport"
+      },
+      "createdAt": "2026-07-30T21:34:09.664Z",
+      "lastRevealedAt": "2026-07-30T21:34:10.389Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-schematic",
+      "providerId": "prvdr_61V2MN5n5dVBeEEIX5S8m",
+      "providerName": "Schematic",
+      "resourceId": "fres_61V8PY0azw28Gmh1E16V8OIR0FSQuAqkEWtyo9AEC8SG",
+      "serviceId": "schematic-environment"
+    },
+    "agent-passport-schematic-plan": {
+      "configuration": {},
+      "createdAt": "2026-07-30T21:33:42.090Z",
+      "lastRevealedAt": "2026-07-30T21:33:42.709Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-schematic-plan",
+      "providerId": "prvdr_61V2MN5n5dVBeEEIX5S8m",
+      "providerName": "Schematic",
+      "resourceId": "fres_61V8PXZ1R8Zynork416V8OIR0FSQuAqkEWtyo9AEC5KC",
+      "serviceId": "schematic-free"
+    },
+    "agent-passport-voice": {
+      "configuration": {},
+      "createdAt": "2026-07-30T20:46:39.802Z",
+      "lastRevealedAt": "2026-07-30T20:46:40.111Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-voice",
+      "providerId": "prvdr_61UYtnmm5DvySq8Ol56tE",
+      "providerName": "ElevenLabs",
+      "resourceId": "fres_61V8Oo1pqawxfaag916V8OIR0FSQuAqkEWtyo9AECDHE",
+      "serviceId": "tts"
+    },
+    "agent-passport-web": {
+      "configuration": {
+        "name": "agent-passport"
+      },
+      "createdAt": "2026-07-30T20:47:09.548Z",
+      "lastRevealedAt": "2026-07-30T20:47:09.912Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-web",
+      "providerId": "prvdr_61ULUAr4zlQgZkvXY5LsG",
+      "providerName": "Vercel",
+      "resourceId": "fres_61V8OoVGAMkclWTS316V8OIR0FSQuAqkEWtyo9AEC5Ky",
+      "serviceId": "project"
+    },
+    "agent-passport-workos": {
+      "configuration": {
+        "environment": "sandbox"
+      },
+      "createdAt": "2026-07-30T21:33:26.986Z",
+      "lastRevealedAt": "2026-07-30T21:33:27.583Z",
+      "lastStatus": "complete",
+      "name": "agent-passport-workos",
+      "providerId": "prvdr_61UVpYy9KwOpOlUVw5WD2",
+      "providerName": "WorkOS",
+      "resourceId": "fres_61V8PXJeHgmeKh5tT16V8OIR0FSQuAqkEWtyo9AECOlM",
+      "serviceId": "auth"
+    }
+  }
+}

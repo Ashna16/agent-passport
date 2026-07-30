@@ -3,25 +3,106 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-pink: #d92d7a;
+  --color-orange: #e85a35;
+  --color-blue: #3b5ae0;
+  --color-purple: #4a22c9;
+  --color-page: #f4f0f8;
+  --color-ink: #1c1333;
+  --content-max: 1280px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(255, 77, 158, 0.25);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@layer components {
+  .ap-shell {
+    @apply relative min-h-screen overflow-x-hidden bg-page;
+  }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  /* Soft wavy hero — orange → pink → purple/blue (reference) */
+  .ap-hero-band {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 360px;
+    background:
+      radial-gradient(ellipse 55% 120% at 0% 10%, #e85a35 0%, transparent 58%),
+      radial-gradient(ellipse 60% 110% at 45% -20%, #d92d7a 0%, transparent 55%),
+      radial-gradient(ellipse 55% 120% at 100% 0%, #3b5ae0 0%, transparent 55%),
+      linear-gradient(118deg, #e85a35 0%, #d92d7a 42%, #4a22c9 78%, #3b5ae0 100%);
+    border-radius: 0 0 40px 40px;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .ap-hero-band::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 90px;
+    background: linear-gradient(180deg, transparent, #f4f0f8);
+  }
+
+  .ap-card {
+    @apply rounded-[28px] bg-white text-[#1C1333] shadow-card;
+  }
+
+  .ap-glass {
+    @apply rounded-[28px] border border-white/70 bg-white/95 shadow-card backdrop-blur-xl;
+  }
+
+  .ap-section-title {
+    @apply text-[17px] font-bold tracking-snug text-[#1C1333];
+  }
+
+  .ap-muted {
+    @apply text-[13px] leading-5 text-[#8E88A3];
+  }
+
+  .ap-link {
+    @apply text-[13px] font-semibold text-[#4A22C9] transition-colors hover:text-pink;
+  }
+
+  .ap-btn-primary {
+    @apply inline-flex h-10 items-center justify-center rounded-full bg-white px-5 text-[13px] font-semibold text-[#D92D7A] shadow-sm transition hover:bg-[#F9D7E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink/35;
+  }
+
+  .ap-btn-secondary {
+    @apply inline-flex h-10 items-center justify-center rounded-full border border-[#1C1333]/10 bg-white px-4 text-[13px] font-semibold text-[#5C5670] shadow-xs transition hover:bg-[#FAF8FC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple/25;
+  }
+
+  .ap-btn-purple {
+    @apply inline-flex h-10 items-center justify-center rounded-full bg-[#4A22C9] px-4 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#3A1AA8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple/35;
+  }
+
+  .ap-page-title {
+    @apply text-[42px] font-bold leading-[1.05] tracking-tightish text-white sm:text-[48px];
+  }
+
+  .ap-table-head {
+    @apply text-left text-2xs font-semibold uppercase tracking-[0.04em] text-[#8E88A3];
+  }
+
+  .ap-table-cell {
+    @apply text-[13px] text-[#5C5670];
   }
 }
