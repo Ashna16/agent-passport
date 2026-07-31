@@ -21,7 +21,7 @@ function appBaseUrl() {
   return process.env.APP_BASE_URL || "http://localhost:3000";
 }
 
-/** Real Vercel team seat URLs (Stripe Projects provider) — add/remove headcount. */
+/** Real Vercel team Members page — invite / remove seats. */
 const VERCEL_BUY_URL =
   process.env.VERCEL_BUY_URL ||
   "https://vercel.com/ashnaparekh1998-9116-stripe/~/settings/members";
@@ -186,7 +186,7 @@ export async function POST(request: Request) {
 
   try {
     if (pending.kind === "hire") {
-      // Real Vercel Members page — invite = add headcount seat
+      // Real Vercel Members page
       const { previous, nextQty, subId } = await adjustSubscriptionQuantity(
         1,
         gate.user.sub
@@ -194,7 +194,7 @@ export async function POST(request: Request) {
       applyBillingQuantityUpdate({
         quantity: nextQty,
         previousQuantity: previous,
-        prorationMessage: "+ Vercel seat — opening real Vercel Members (invite)",
+        prorationMessage: "+ Vercel seat — opening Vercel Members",
         subscriptionId: subId,
         source: "auth0_vercel_hire",
       });
@@ -210,7 +210,7 @@ export async function POST(request: Request) {
       publishEvent({
         source: "stripe",
         type: "pipeline.stripe.updated",
-        summary: `Vercel — open real Members (add seat) · qty ${nextQty}`,
+        summary: `Vercel — open Members (add seat) · qty ${nextQty}`,
         payload: {
           mode: "provider_url",
           checkoutUrl: VERCEL_BUY_URL,
@@ -234,7 +234,7 @@ export async function POST(request: Request) {
       });
     }
 
-    // fire — real Vercel Members page (remove teammate / seat)
+    // fire — real Vercel Members page
     if (!body.confirmRemove) {
       const { previous, nextQty, subId } = await adjustSubscriptionQuantity(
         -1,
@@ -264,7 +264,7 @@ export async function POST(request: Request) {
       publishEvent({
         source: "stripe",
         type: "pipeline.stripe.updated",
-        summary: `Vercel — open real Members (remove seat) · qty ${nextQty}`,
+        summary: `Vercel — open Members (remove seat) · qty ${nextQty}`,
         payload: {
           mode: "provider_url",
           planUrl: VERCEL_MANAGE_URL,

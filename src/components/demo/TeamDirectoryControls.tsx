@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { preparePipelineTab } from "@/lib/pipeline-tab";
 
 type DirectoryUser = {
   id: string;
@@ -10,12 +11,17 @@ type DirectoryUser = {
   state: string;
 };
 
+type DirectoryGroup = {
+  id: string;
+  name: string;
+};
+
 /**
  * Real WorkOS directory hire/fire via SCIM.
- * Admin Portal only configures the connection — it cannot add/remove users.
  */
 export function TeamDirectoryControls() {
   const [users, setUsers] = useState<DirectoryUser[]>([]);
+  const [groups, setGroups] = useState<DirectoryGroup[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -24,6 +30,7 @@ export function TeamDirectoryControls() {
     const res = await fetch("/api/workos/directory/users");
     const data = (await res.json()) as {
       users?: DirectoryUser[];
+      groups?: DirectoryGroup[];
       error?: string;
     };
     if (!res.ok) {
@@ -31,6 +38,7 @@ export function TeamDirectoryControls() {
       return;
     }
     setUsers(data.users || []);
+    setGroups(data.groups || []);
     setError(null);
   }, []);
 
@@ -40,6 +48,7 @@ export function TeamDirectoryControls() {
 
   async function hireTeammate() {
     if (busy) return;
+    preparePipelineTab();
     setBusy(true);
     setError(null);
     setNote(null);
@@ -61,7 +70,7 @@ export function TeamDirectoryControls() {
         setError(data.error || "Hire failed");
         return;
       }
-      setNote("Hired via WorkOS SCIM — watch pending Vercel seat");
+      setNote("Hired via WorkOS SCIM — Auth0 opens in the agent tab");
       await refresh();
     } finally {
       setBusy(false);
@@ -70,6 +79,7 @@ export function TeamDirectoryControls() {
 
   async function fireUser(user: DirectoryUser) {
     if (busy) return;
+    preparePipelineTab();
     setBusy(true);
     setError(null);
     setNote(null);
@@ -90,7 +100,9 @@ export function TeamDirectoryControls() {
         setError(data.error || "Remove failed");
         return;
       }
-      setNote(`Removed ${user.firstName || user.email} via WorkOS SCIM`);
+      setNote(
+        `Removed ${user.firstName || user.email} — Auth0 opens in the agent tab`
+      );
       await refresh();
     } finally {
       setBusy(false);
@@ -98,6 +110,7 @@ export function TeamDirectoryControls() {
   }
 
   const active = users.filter((u) => u.state === "active");
+  const inactive = users.filter((u) => u.state !== "active");
 
   return (
     <div className="mt-4 rounded-[20px] border border-[#1C1333]/[0.08] bg-[#FAF8FC] p-4">
@@ -107,8 +120,8 @@ export function TeamDirectoryControls() {
             WorkOS team directory
           </p>
           <p className="mt-1 text-[12px] text-[#8E88A3]">
-            Hire/fire through real WorkOS SCIM (same webhooks as production).
-            Admin Portal only configures the directory — it cannot edit users.
+            Hire/fire through real WorkOS SCIM. After the demo, open the WorkOS
+            view to show users & groups.
           </p>
         </div>
         <button
@@ -120,6 +133,19 @@ export function TeamDirectoryControls() {
           {busy ? "Working…" : "Add teammate"}
         </button>
       </div>
+
+      {groups.length > 0 ? (
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {groups.map((g) => (
+            <span
+              key={g.id}
+              className="rounded-full bg-[#3B5AE0]/[0.1] px-2.5 py-1 text-[11px] font-semibold text-[#3B5AE0]"
+            >
+              {g.name}
+            </span>
+          ))}
+        </div>
+      ) : null}
 
       {error ? (
         <p className="mt-2 text-[12px] font-medium text-[#D92D20]">{error}</p>
@@ -154,13 +180,19 @@ export function TeamDirectoryControls() {
         )}
       </ul>
 
+      {inactive.length > 0 ? (
+        <p className="mt-2 text-[11px] text-[#8E88A3]">
+          {inactive.length} inactive/removed — see full WorkOS view
+        </p>
+      ) : null}
+
       <a
-        href="/api/workos/portal-link"
+        href="/workos"
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 inline-block text-[11px] font-medium text-[#3B5AE0] underline-offset-2 hover:underline"
+        className="mt-3 inline-flex h-9 items-center rounded-full bg-[#1C1333] px-4 text-[12px] font-semibold text-white transition hover:bg-[#2A1F45]"
       >
-        Open WorkOS Admin Portal (directory setup only) ↗
+        Open WorkOS users & groups ↗
       </a>
     </div>
   );

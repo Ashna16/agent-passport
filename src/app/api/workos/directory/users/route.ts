@@ -35,13 +35,21 @@ export async function GET() {
   try {
     const directoryId = await resolveDirectoryId();
     const workos = getWorkOS();
-    const users = await workos.directorySync.listUsers({
-      directory: directoryId,
-      limit: 50,
-    });
+    const [users, groups] = await Promise.all([
+      workos.directorySync.listUsers({
+        directory: directoryId,
+        limit: 50,
+      }),
+      workos.directorySync.listGroups({
+        directory: directoryId,
+        limit: 50,
+      }),
+    ]);
 
     return NextResponse.json({
       directoryId,
+      organizationId: process.env.WORKOS_ORG_ID || null,
+      directoryName: "Test Organization",
       users: (users.data || []).map((u) => ({
         id: u.id,
         email: u.email,
@@ -50,6 +58,11 @@ export async function GET() {
         state: u.state,
         jobTitle: u.jobTitle,
         customAttributes: u.customAttributes,
+      })),
+      groups: (groups.data || []).map((g) => ({
+        id: g.id,
+        name: g.name,
+        idpId: g.idpId,
       })),
     });
   } catch (err) {

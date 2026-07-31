@@ -4,6 +4,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { Users, ShieldCheck, CreditCard, ArrowDown } from "lucide-react";
 import type { PassportEvent } from "@/lib/event-bus";
+import {
+  continuePipelineTabTo,
+  navigatePipelineTab,
+  preparePipelineTab,
+} from "@/lib/pipeline-tab";
 import { TeamDirectoryControls } from "./TeamDirectoryControls";
 
 type StageId = "workos" | "auth0" | "stripe";
@@ -47,7 +52,7 @@ const STAGES: Array<{
   },
   {
     id: "stripe",
-    title: "Stripe — Vercel",
+    title: "Vercel",
     color: "#12B76A",
     soft: "rgba(18, 183, 106, 0.14)",
     Icon: CreditCard,
@@ -66,12 +71,33 @@ export function PipelinePanel() {
   );
   const [pending, setPending] = useState<PendingAction | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [externalLink, setExternalLink] = useState<{
+    href: string;
+    label: string;
+  } | null>(null);
 
   const runIdRef = useRef<string | null>(null);
   const approvingRef = useRef(false);
   const authRef = useRef(false);
   /** Ignore SSE replay buffer so page load doesn't auto-redirect. */
   const liveReadyRef = useRef(false);
+  /** True when this tab is the Auth0 → Vercel pipeline tab. */
+  const pipelineTabRef = useRef(false);
+
+  const openExternal = useCallback(
+    (url: string, label: string, opts?: { sameTab?: boolean }) => {
+      if (opts?.sameTab || pipelineTabRef.current) {
+        continuePipelineTabTo(url);
+        return;
+      }
+      const opened = navigatePipelineTab(url);
+      setExternalLink({ href: url, label });
+      if (!opened) {
+        setStatusLine(`${label} — allow popups for localhost, then click below`);
+      }
+    },
+    []
+  );
 
   const refreshSession = useCallback(async () => {
     const res = await fetch("/api/stripe/figma-seat");
@@ -95,7 +121,7 @@ export function PipelinePanel() {
     setApproving(true);
     setError(null);
     highlight("stripe");
-    setStatusLine("Opening Stripe…");
+    setStatusLine("Updating Vercel seat quantity…");
     try {
       const res = await fetch("/api/stripe/figma-seat", { method: "POST" });
       const data = (await res.json()) as {
@@ -104,9 +130,12 @@ export function PipelinePanel() {
         loginUrl?: string;
         checkoutUrl?: string | null;
         planUrl?: string | null;
+        quantity?: number;
+        previous?: number;
       };
       if (res.status === 401) {
-        window.location.href = data.loginUrl || AUTO_LOGIN;
+        setStatusLine("Auth0 — sign in in the agent tab…");
+        openExternal(data.loginUrl || AUTO_LOGIN, "Open Auth0 login");
         return;
       }
       if (!res.ok || !data.ok) {
@@ -115,23 +144,38 @@ export function PipelinePanel() {
         return;
       }
       setCompleted((prev) => ({ ...prev, stripe: true }));
-      if (data.checkoutUrl) {
-        setStatusLine("Opening Vercel Members (add seat)…");
-        window.location.href = data.checkoutUrl;
-        return;
-      }
-      if (data.planUrl) {
-        setStatusLine("Opening Vercel Members (remove seat)…");
-        window.location.href = data.planUrl;
-        return;
-      }
-      setStatusLine("Vercel seat updated");
       await refreshSession();
+
+      const targetUrl = data.checkoutUrl || data.planUrl || null;
+      if (!targetUrl) {
+        setStatusLine("Vercel seat updated");
+        return;
+      }
+
+      // Wait until left panel has the new qty, then pause so the change is visible
+      const expectedQty =
+        typeof data.quantity === "number" ? data.quantity : null;
+      setStatusLine(
+        expectedQty == null
+          ? "Seat updated — hold for left panel…"
+          : `Seat count → ${expectedQty} — hold for left panel…`
+      );
+
+      const synced = await waitForSeatQuantity(expectedQty, 4000);
+      if (synced) {
+        await sleep(1600);
+      } else {
+        await sleep(2000);
+      }
+
+      setStatusLine("Opening Vercel Members…");
+      await sleep(400);
+      openExternal(targetUrl, "Open Vercel Members", { sameTab: true });
     } finally {
       approvingRef.current = false;
       setApproving(false);
     }
-  }, [highlight, refreshSession]);
+  }, [highlight, refreshSession, openExternal]);
 
   const runAutoPipeline = useCallback(
     async (action: PendingAction) => {
@@ -149,7 +193,7 @@ export function PipelinePanel() {
 
       // 2 — Auth0 Universal Login (always — demo beat)
       highlight("auth0");
-      setStatusLine("Auth0 — sign in to authorize the agent…");
+      setStatusLine("Auth0 — sign in in the agent tab…");
       await sleep(700);
       try {
         sessionStorage.removeItem("ap_auto_approve_done");
@@ -157,9 +201,9 @@ export function PipelinePanel() {
       } catch {
         // ignore
       }
-      window.location.href = AUTO_LOGIN;
+      openExternal(AUTO_LOGIN, "Open Auth0 login");
     },
-    [highlight]
+    [highlight, openExternal]
   );
 
   useEffect(() => {
@@ -174,6 +218,7 @@ export function PipelinePanel() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("autoApprove") !== "1") return;
+    pipelineTabRef.current = true;
     if (sessionStorage.getItem("ap_auto_approve_done") === "1") {
       window.history.replaceState({}, "", "/");
       return;
@@ -189,7 +234,7 @@ export function PipelinePanel() {
       setCompleted({ workos: true });
       highlight("auth0");
       setCompleted({ workos: true, auth0: true });
-      setStatusLine("Auth0 agent verified — opening Stripe…");
+      setStatusLine("Auth0 agent verified — updating seat quantity…");
       await sleep(600);
       await openStripeAction();
     })();
@@ -245,6 +290,7 @@ export function PipelinePanel() {
 
   async function simulateLeft() {
     if (busy) return;
+    preparePipelineTab();
     setBusy(true);
     setError(null);
     try {
@@ -276,7 +322,7 @@ export function PipelinePanel() {
         Event pipeline
       </p>
       <h2 className="mt-2 text-[22px] font-bold tracking-snug text-[#1C1333]">
-        WorkOS → Auth0 → Stripe
+        WorkOS → Auth0 → Vercel
       </h2>
 
       <TeamDirectoryControls />
@@ -288,6 +334,16 @@ export function PipelinePanel() {
       ) : null}
       {statusLine ? (
         <p className="mt-2 text-[12px] font-medium text-[#5C5670]">{statusLine}</p>
+      ) : null}
+      {externalLink ? (
+        <a
+          href={externalLink.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 inline-flex w-fit items-center rounded-lg bg-[#4A22C9] px-3 py-2 text-[13px] font-semibold text-white transition hover:bg-[#3B1BA3]"
+        >
+          {externalLink.label} ↗
+        </a>
       ) : null}
 
       <div className="mt-6 flex flex-1 flex-col justify-center gap-0">
@@ -323,7 +379,7 @@ export function PipelinePanel() {
                   <p className="mt-0.5 text-[12px] text-[#8E88A3]">
                     {isActive
                       ? stage.id === "stripe" && approving
-                        ? "Opening Stripe…"
+                        ? "Opening Vercel…"
                         : "Receiving…"
                       : done
                         ? "Complete"
@@ -348,8 +404,8 @@ export function PipelinePanel() {
         ) : null}
         <p className="text-[12px] text-[#5C5670]">
           {approving
-            ? "Agent is opening Stripe…"
-              : "Add/remove a teammate → WorkOS → Auth0 login → real Vercel page."}
+            ? "Updating seats, then opening Vercel…"
+              : "Add/remove a teammate → WorkOS → Auth0 → seat update → Vercel Members."}
         </p>
 
         <div className="mt-5 border-t border-dashed border-[#1C1333]/[0.1] pt-4">
@@ -372,4 +428,29 @@ export function PipelinePanel() {
 
 function sleep(ms: number) {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+/** Poll until left-panel Stripe qty matches (or timeout). */
+async function waitForSeatQuantity(
+  expected: number | null,
+  timeoutMs: number
+): Promise<boolean> {
+  if (expected == null) {
+    await sleep(900);
+    return false;
+  }
+  const start = Date.now();
+  while (Date.now() - start < timeoutMs) {
+    try {
+      const res = await fetch("/api/stripe/subscription");
+      if (res.ok) {
+        const data = (await res.json()) as { quantity?: number | null };
+        if (data.quantity === expected) return true;
+      }
+    } catch {
+      // ignore
+    }
+    await sleep(200);
+  }
+  return false;
 }
